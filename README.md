@@ -1,0 +1,129 @@
+# Edificio Toscana Imperial
+
+Página web de un edificio residencial del barrio La Toscana, en Sincelejo (Sucre, Colombia). Al bajar por la página, una
+maqueta 3D del edificio se abre piso por piso y enciende las luces del apartamento que estás mirando.
+
+![La maqueta se abre desde el lobby hasta la terraza a medida que se baja por la página](docs/recorrido.webp)
+
+## Qué puedes hacer en la página
+
+- **Recorrer el edificio.** Baja por la página o toca un piso en el panel del ascensor, del lobby a la terraza.
+- **Explorar cada unidad.** Toca un apartamento en la maqueta para ver su área, su distribución y su plano. También
+  puedes girar el edificio arrastrándolo.
+- **Conocer los interiores y las zonas comunes** con las imágenes del portafolio.
+- **Ubicar el edificio** en Google Maps y trazar la ruta.
+- **Escribir por WhatsApp o llamar.** El mensaje de WhatsApp ya menciona la unidad que estás viendo y, para llamar,
+  escoges entre los dos números.
+
+|                                               Apartaestudios, pisos 6 y 7                                                |                                         Terraza, último nivel                                         |
+| :----------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------: |
+| <img src="docs/apartaestudios.jpg" width="400" alt="Piso 6 abierto, con el apartaestudio Tipo 1 iluminado y su ficha" /> | <img src="docs/terraza.jpg" width="400" alt="Último nivel, con la terraza y el jacuzzi iluminados" /> |
+
+En el celular, la maqueta va arriba y la ficha de cada unidad, abajo:
+
+![Cuatro pantallas de celular: portada, piso 6, terraza e interiores](docs/celular.jpg)
+
+_Imágenes de referencia. La maqueta es una recreación ilustrativa hecha sobre los planos del proyecto._
+
+## Cómo está hecha
+
+| Parte                | Tecnología                                 |
+| -------------------- | ------------------------------------------ |
+| Página               | React 19 y TypeScript, con Vite            |
+| Maqueta 3D           | Three.js con sombreadores propios en GLSL  |
+| Estado del recorrido | Zustand                                    |
+| Estilos              | CSS Modules                                |
+| Pruebas y calidad    | Vitest, Testing Library, oxlint y Prettier |
+
+- **El edificio se genera con código.** Los programas de `tools/building-model` levantan muros, muebles y texturas a
+  partir de los planos, y calculan la luz con trazado de rayos. El navegador recibe la luz ya calculada, así la maqueta
+  le exige menos al celular.
+- **El contenido no espera al 3D.** La compilación escribe todo el texto en el HTML y la maqueta se descarga después. En
+  un celular simulado con 4G lenta, el texto aparece en 1 segundo y la maqueta en 8.
+- **Siempre hay algo que ver.** Si el equipo no puede mostrar 3D o tiene activado el ahorro de datos, el recorrido sigue
+  con imágenes fijas de cada piso.
+- **Accesible.** Se puede usar con el teclado y respeta la opción “reducir movimiento” del sistema.
+
+Las decisiones de diseño y los detalles de la maqueta están en [`DESIGN.md`](DESIGN.md).
+
+## Ejecutarla en tu computador
+
+Necesitas [Node.js](https://nodejs.org) 22.18 o más nuevo. Descarga este repositorio y ejecuta dentro de la carpeta:
+
+```
+npm install
+npm run dev
+```
+
+Abre la dirección que aparece, normalmente http://localhost:5173. En Windows, si PowerShell no deja ejecutar scripts,
+escribe `npm.cmd` en lugar de `npm`.
+
+| Comando           | Para qué sirve                                          |
+| ----------------- | ------------------------------------------------------- |
+| `npm run dev`     | Trabajar en la página; los cambios se ven al guardar    |
+| `npm run build`   | Preparar la versión para publicar, en `dist/`           |
+| `npm run preview` | Abrir esa versión con las cabeceras de seguridad reales |
+| `npm run check`   | Revisar el código, los tipos y las pruebas              |
+| `npm run audit`   | Buscar vulnerabilidades conocidas en las librerías      |
+| `npm run format`  | Dar formato al código                                   |
+
+Para verla en un celular, conéctalo a la misma red del computador, ejecuta `npm run build` y luego
+`npm run preview -- --host`, y abre en el celular la dirección que aparece junto a `Network`.
+
+## Estructura
+
+```
+src/
+  app/          Une las secciones de la página
+  content/      Textos y datos: única fuente
+  features/
+    building/   Maqueta 3D: lib/ hace los cálculos y scene/ dibuja con Three.js
+    tour/       Portada, recorrido por pisos, ficha, planos y panel del ascensor
+    interiors/  amenities/  location/  contact/  layout/
+  shared/       Botones, imágenes, íconos, enlaces y estilos comunes
+security/       Cabeceras de seguridad y su versión para cada hosting
+tools/          Generan el modelo, las imágenes y el HTML; no llegan a la página
+tests/          Pruebas automáticas
+assets/         Imágenes del portafolio y el modelo 3D (.glb, se abre en Blender)
+docs/           Imágenes de este documento
+```
+
+Cada carpeta de `features/` es una parte de la página. Todas leen los datos de `content/` y las piezas comunes de
+`shared/`, que no depende de ninguna.
+
+## Cambiar textos y datos
+
+Todo está en [`src/content/project.ts`](src/content/project.ts): unidades, áreas, textos, teléfonos y punto del mapa. La
+página no muestra precios: si aparece uno, o un servicio que el portafolio no menciona, `npm run build` se detiene y muestra
+la frase. Esas reglas están en [`tools/content-rules.ts`](tools/content-rules.ts).
+
+El modelo 3D y las imágenes solo se vuelven a generar si cambian los originales, con `npm run imagenes`,
+`npm run modelo` y `npm run escenas`, en ese orden. El último usa el Edge o el Chrome instalado.
+
+## Publicar
+
+1. Copia `.env.example` como `.env` y escribe el dominio completo en `VITE_SITE_URL`, por ejemplo
+   `https://www.tudominio.com`. Con él, Google y las redes sociales muestran bien el enlace. No pongas claves en ese
+   archivo: todo lo que empieza por `VITE_` queda visible en la página.
+2. Ejecuta `npm run build`.
+3. Sube la página:
+
+| Hosting                               | Qué subir                                                     | Cabeceras de seguridad |
+| ------------------------------------- | ------------------------------------------------------------- | ---------------------- |
+| Hostinger, cPanel (Apache, LiteSpeed) | El contenido de `dist/` a `public_html`, incluido `.htaccess` | `.htaccess`            |
+| Netlify, Cloudflare Pages             | La carpeta `dist/`                                            | `_headers`             |
+| Vercel                                | El proyecto completo                                          | `vercel.json`          |
+
+## Seguridad
+
+- **Política de contenido (CSP)** estricta: solo corre código propio, sin código ni estilos incrustados, con Trusted Types.
+- **Cabeceras**: HTTPS obligatorio (HSTS), bloqueo de marcos ajenos, tipos de archivo estrictos y permisos del navegador
+  apagados. Se definen una sola vez en [`security/headers.ts`](security/headers.ts).
+- **Mapa de Google aislado** en un marco con permisos mínimos. Es el único contenido externo.
+- **Sin formularios, claves ni datos personales.** El contacto pasa por WhatsApp o por llamada.
+- **Dependencias** con versión fija y sin permiso para ejecutar scripts al instalarse.
+
+## Imágenes y marca
+
+El logo, los planos y las imágenes salen del portafolio comercial del edificio. Este repositorio no incluye una licencia
+para reutilizarlos.

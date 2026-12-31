@@ -1,0 +1,83 @@
+.dialog {
+  background: none;
+  border: 0;
+  color: var(--text-on-light);
+  margin: auto;
+  max-height: 94dvh;
+  max-width: min(48rem, 94vw);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  width: 100%;
+}
+
+.dialog::backdrop {
+  background: rgb(1 15 30 / 0.82);
+}
+
+.dialog[open] {
+  animation: open var(--calm) var(--ease);
+}
+
+.sheet {
+  background: var(--paper);
+  border-radius: 3rem 0.5rem;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+}
+
+.head {
+  align-items: start;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding-left: 0.5rem;
+}
+
+.head p {
+  color: var(--muted-on-light);
+  font-size: 1rem;
+  margin-top: 0.25rem;
+}
+
+.close {
+  border: 1px solid var(--line-on-light);
+  border-radius: 50%;
+  display: grid;
+  flex: none;
+  height: 2.75rem;
+  place-items: center;
+  transition:
+    background-color var(--quick) var(--ease),
+    color var(--quick) var(--ease);
+  width: 2.75rem;
+}
+
+.close:hover {
+  background: var(--night);
+  color: var(--white);
+}
+
+.close:focus-visible {
+  outline-color: var(--gold-dark);
+}
+
+.plan {
+  margin: 1.25rem auto 0;
+  max-height: 62dvh;
+  mix-blend-mode: multiply;
+  object-fit: contain;
+  width: 100%;
+}
+
+.note {
+  color: var(--muted-on-light);
+  font-size: var(--step-note);
+  margin-top: 1rem;
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}

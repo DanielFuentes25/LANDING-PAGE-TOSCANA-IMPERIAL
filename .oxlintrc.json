@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc", "jsx-a11y", "import", "unicorn", "vitest"],
+  "categories": { "correctness": "error", "suspicious": "warn" },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "react/no-danger": "error",
+    "react/jsx-no-target-blank": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }],
+    "react/react-in-jsx-scope": "off",
+    "typescript/no-explicit-any": "error",
+    "import/no-unassigned-import": "off",
+    "unicorn/consistent-function-scoping": "off",
+    "vitest/valid-expect": ["error", { "maxArgs": 2 }],
+    "no-eval": "error",
+    "no-implied-eval": "error"
+  },
+  "overrides": [
+    { "files": ["tools/**"], "rules": { "unicorn/require-post-message-target-origin": "off" } },
+    { "files": ["src/features/location/Location.tsx"], "rules": { "react/iframe-missing-sandbox": "off" } }
+  ],
+  "ignorePatterns": ["dist", "node_modules", "public"]
+}

@@ -1,0 +1,51 @@
+{
+  "name": "toscana-imperial-landing",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Landing del Edificio Toscana Imperial (Sincelejo, Sucre)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && npm run build:client && npm run build:server && node tools/prerender.ts",
+    "build:client": "vite build",
+    "build:server": "vite build --ssr src/entry-server.tsx --outDir node_modules/.cache/ssr --emptyOutDir",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "lint": "oxlint",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "check": "npm run lint && npm run typecheck && npm run test",
+    "audit": "npm audit --audit-level=high",
+    "modelo": "node tools/building-model/build.ts",
+    "imagenes": "node tools/images.ts",
+    "escenas": "node tools/stills/capture.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/outfit": "6.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.188.0",
+    "zustand": "5.1.1"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.188.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "jsdom": "31.3.0",
+    "oxlint": "1.100.0",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "sharp": "0.35.6",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "fachada": {
+    "width": 1483,
+    "height": 1061,
+    "widths": [560, 960, 1483]
+  },
+  "fachada-recorte": {
+    "width": 720,
+    "height": 960,
+    "widths": [480, 720]
+  },
+  "vista-aerea": {
+    "width": 1122,
+    "height": 872,
+    "widths": [560, 1122]
+  },
+  "sala": {
+    "width": 492,
+    "height": 426,
+    "widths": [492]
+  },
+  "cocina": {
+    "width": 720,
+    "height": 597,
+    "widths": [480, 720]
+  },
+  "bano": {
+    "width": 720,
+    "height": 596,
+    "widths": [480, 720]
+  },
+  "habitacion": {
+    "width": 720,
+    "height": 596,
+    "widths": [480, 720]
+  },
+  "balcon": {
+    "width": 721,
+    "height": 595,
+    "widths": [480, 721]
+  },
+  "apartaestudio-1": {
+    "width": 324,
+    "height": 236,
+    "widths": [324]
+  },
+  "apartaestudio-2": {
+    "width": 331,
+    "height": 236,
+    "widths": [331]
+  },
+  "apartaestudio-3": {
+    "width": 342,
+    "height": 236,
+    "widths": [342]
+  },
+  "jacuzzi": {
+    "width": 851,
+    "height": 734,
+    "widths": [480, 851]
+  },
+  "terraza": {
+    "width": 840,
+    "height": 845,
+    "widths": [480, 840]
+  },
+  "parqueadero": {
+    "width": 737,
+    "height": 635,
+    "widths": [480, 737]
+  },
+  "recepcion": {
+    "width": 759,
+    "height": 393,
+    "widths": [480, 759]
+  },
+  "ascensor": {
+    "width": 851,
+    "height": 732,
+    "widths": [480, 851]
+  },
+  "balcon-noche": {
+    "width": 851,
+    "height": 732,
+    "widths": [480, 851]
+  },
+  "plano-115": {
+    "width": 1004,
+    "height": 972,
+    "widths": [480, 912]
+  },
+  "plano-99": {
+    "width": 922,
+    "height": 944,
+    "widths": [480, 922]
+  },
+  "plano-terraza": {
+    "width": 940,
+    "height": 1020,
+    "widths": [480, 940]
+  },
+  "plano-tipo-1": {
+    "width": 570,
+    "height": 386,
+    "widths": [480, 570]
+  },
+  "plano-tipo-2": {
+    "width": 436,
+    "height": 436,
+    "widths": [436]
+  },
+  "plano-tipo-3": {
+    "width": 568,
+    "height": 318,
+    "widths": [480, 568]
+  }
+}

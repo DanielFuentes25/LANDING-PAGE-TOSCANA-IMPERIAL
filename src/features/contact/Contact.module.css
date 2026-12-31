@@ -1,0 +1,112 @@
+.section {
+  background: linear-gradient(180deg, var(--night), #0a3355 78%, #164670);
+  overflow: hidden;
+  padding: var(--section) var(--gutter) 0;
+}
+
+.content {
+  align-items: end;
+  display: grid;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  grid-template-columns: 7fr 5fr;
+  margin-inline: auto;
+  max-width: var(--content);
+}
+
+.text {
+  align-self: center;
+  padding-bottom: var(--section);
+}
+
+.text h2 {
+  font-size: var(--step-title);
+}
+
+.text h2 span {
+  color: var(--gold-light);
+  display: block;
+}
+
+.lines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem clamp(2rem, 4vw, 3.5rem);
+  margin-top: 2.5rem;
+}
+
+.lines dt {
+  color: var(--muted-on-dark);
+  font-size: 1rem;
+}
+
+.lines dd {
+  margin: 0;
+}
+
+.lines a {
+  display: inline-block;
+  font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 250;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.lines a:hover {
+  color: var(--gold-light);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+}
+
+.figure {
+  margin-inline: auto;
+  max-width: 34rem;
+  position: relative;
+  width: 100%;
+}
+
+.building {
+  width: 100%;
+}
+
+.figure figcaption {
+  color: var(--white);
+  font-size: var(--step-note);
+  left: 0;
+  position: absolute;
+  top: 0;
+}
+
+@media (max-width: 60rem) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  .text {
+    padding-bottom: 1.5rem;
+  }
+
+  .actions {
+    padding-right: 4.75rem;
+  }
+
+  .figure {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.75rem;
+    max-width: 26rem;
+    width: 86%;
+  }
+
+  .figure figcaption {
+    position: static;
+  }
+}

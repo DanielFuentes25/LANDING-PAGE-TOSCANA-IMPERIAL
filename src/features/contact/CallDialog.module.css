@@ -1,0 +1,88 @@
+.dialog {
+  background: none;
+  border: 0;
+  color: var(--text-on-dark);
+  margin: auto;
+  max-width: 28rem;
+  padding: 0;
+  width: calc(100% - 2 * var(--gutter));
+}
+
+.dialog::backdrop {
+  background: rgb(1 15 30 / 0.76);
+}
+
+.dialog[open] {
+  animation: open var(--calm) var(--ease);
+}
+
+.sheet {
+  background: var(--night);
+  border: 1px solid var(--line-on-dark);
+  border-radius: var(--corner);
+  padding: 2rem clamp(1.5rem, 6vw, 2.25rem) 0.75rem;
+  position: relative;
+}
+
+.sheet h2 {
+  font-size: var(--step-card);
+  font-weight: 350;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  padding-right: 3.25rem;
+}
+
+.numbers {
+  margin-top: 1.5rem;
+}
+
+.numbers a {
+  align-items: center;
+  border-top: 1px solid var(--line-on-dark);
+  display: flex;
+  font-size: 1.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 250;
+  gap: 1rem;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  padding-block: 1.125rem;
+  text-decoration: none;
+  transition: color var(--quick) var(--ease);
+}
+
+.numbers a:hover {
+  color: var(--gold-light);
+}
+
+.numbers svg {
+  color: var(--gold);
+  flex: none;
+}
+
+.close {
+  border: 1px solid var(--line-on-dark);
+  border-radius: 50%;
+  display: grid;
+  height: 2.75rem;
+  place-items: center;
+  position: absolute;
+  right: 1.25rem;
+  top: 1.5rem;
+  transition:
+    background-color var(--quick) var(--ease),
+    color var(--quick) var(--ease);
+  width: 2.75rem;
+}
+
+.close:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}

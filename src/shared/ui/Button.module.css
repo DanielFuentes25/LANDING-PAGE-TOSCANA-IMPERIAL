@@ -1,0 +1,57 @@
+.button {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  display: inline-flex;
+  font-weight: 450;
+  gap: 0.625rem;
+  justify-content: center;
+  line-height: 1.2;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.625rem;
+  text-decoration: none;
+  transition:
+    background-color var(--quick) var(--ease),
+    border-color var(--quick) var(--ease),
+    color var(--quick) var(--ease);
+}
+
+.gold {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.gold:hover {
+  background: var(--gold-light);
+}
+
+.line {
+  border-color: currentcolor;
+}
+
+.onDark {
+  color: var(--white);
+  border-color: rgb(236 203 132 / 0.55);
+}
+
+.onDark:hover {
+  background: rgb(236 203 132 / 0.12);
+  border-color: var(--gold-light);
+}
+
+.onLight {
+  color: var(--night);
+  border-color: rgb(4 30 53 / 0.4);
+}
+
+.onLight:hover {
+  background: var(--night);
+  border-color: var(--night);
+  color: var(--white);
+}
+
+.compact {
+  font-size: 0.9375rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+}

@@ -1,0 +1,105 @@
+.tour {
+  --libre: 0.585;
+
+  position: relative;
+}
+
+.panel {
+  height: 100svh;
+  margin-top: -100svh;
+  pointer-events: none;
+  position: sticky;
+  top: 0;
+  z-index: 11;
+}
+
+.panel > * {
+  pointer-events: auto;
+}
+
+.content {
+  margin-top: -100svh;
+  pointer-events: none;
+  position: relative;
+  z-index: 2;
+}
+
+.content a,
+.content button,
+.content [data-solid] {
+  pointer-events: auto;
+}
+
+.chapter {
+  display: grid;
+}
+
+.steps,
+.sticky {
+  grid-area: 1 / 1;
+}
+
+.full {
+  height: 105svh;
+}
+
+.medium {
+  height: 82svh;
+}
+
+.short {
+  height: 58svh;
+}
+
+.sticky {
+  align-items: center;
+  align-self: start;
+  display: flex;
+  height: 100svh;
+  padding: calc(var(--header) + 0.5rem) var(--gutter) 1.5rem;
+  position: sticky;
+  top: 0;
+}
+
+@media (max-aspect-ratio: 1/1), (max-width: 60rem) and (min-height: 34rem) {
+  .sticky {
+    align-items: flex-end;
+    padding: 0;
+  }
+}
+
+@media (max-height: 33.99rem) and (min-aspect-ratio: 1/1) {
+  .sticky {
+    padding-block: calc(var(--header) + 0.25rem) 0.5rem;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .chapter {
+      view-timeline: --capitulo;
+    }
+
+    .sticky {
+      animation:
+        aparecer linear both,
+        salir linear both;
+      animation-range:
+        entry 45% entry 95%,
+        exit 4% exit 48%;
+      animation-timeline: --capitulo, --capitulo;
+    }
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes salir {
+  to {
+    opacity: 0;
+  }
+}

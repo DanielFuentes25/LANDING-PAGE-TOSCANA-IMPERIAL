@@ -1,0 +1,36 @@
+.figure {
+  display: flex;
+  flex-direction: column;
+}
+
+.frame {
+  background: rgb(4 30 53 / 0.08);
+  border-radius: var(--corner-large);
+  flex: 1;
+  overflow: hidden;
+}
+
+.image {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.caption {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 1rem;
+  justify-content: space-between;
+  padding-top: 0.875rem;
+}
+
+.caption span {
+  font-size: 1.125rem;
+  font-weight: 400;
+}
+
+.caption small {
+  color: var(--muted-on-light);
+  font-size: var(--step-note);
+}

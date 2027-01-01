@@ -63,6 +63,7 @@ escribe `npm.cmd` en lugar de `npm`.
 | `npm run dev`     | Trabajar en la página; los cambios se ven al guardar    |
 | `npm run build`   | Preparar la versión para publicar, en `dist/`           |
 | `npm run preview` | Abrir esa versión con las cabeceras de seguridad reales |
+| `npm run deploy`  | Compilar la página y publicarla en su dominio           |
 | `npm run check`   | Revisar el código, los tipos y las pruebas              |
 | `npm run audit`   | Buscar vulnerabilidades conocidas en las librerías      |
 | `npm run format`  | Dar formato al código                                   |
@@ -102,21 +103,26 @@ El modelo 3D y las imágenes solo se vuelven a generar si cambian los originales
 
 ## Publicar
 
-1. Copia `.env.example` como `.env` y escribe el dominio completo en `VITE_SITE_URL`, por ejemplo
-   `https://www.tudominio.com`. Con él, Google y las redes sociales muestran bien el enlace. No pongas claves en ese
-   archivo: todo lo que empieza por `VITE_` queda visible en la página.
-2. Ejecuta `npm run build`.
-3. Sube la página:
+La página está en [toscanaimperial.com.co](https://toscanaimperial.com.co), alojada en Cloudflare. Para publicar un
+cambio, ejecuta `npm run deploy`. La primera vez se abre el navegador para que autorices el acceso a tu cuenta.
+
+[`wrangler.json`](wrangler.json) le indica a Cloudflare cómo compilar la página y en qué dominio ponerla. El mismo
+dominio va en `.env.production`, para que Google y las redes sociales muestren bien el enlace. No pongas claves en ese
+archivo: todo lo que empieza por `VITE_` queda visible en la página.
+
+Para usar otro hosting, ejecuta `npm run build` y sube la página:
 
 | Hosting                               | Qué subir                                                     | Cabeceras de seguridad |
 | ------------------------------------- | ------------------------------------------------------------- | ---------------------- |
 | Hostinger, cPanel (Apache, LiteSpeed) | El contenido de `dist/` a `public_html`, incluido `.htaccess` | `.htaccess`            |
-| Netlify, Cloudflare Pages             | La carpeta `dist/`                                            | `_headers`             |
+| Netlify                               | La carpeta `dist/`                                            | `_headers`             |
 | Vercel                                | El proyecto completo                                          | `vercel.json`          |
 
 ## Seguridad
 
 - **Política de contenido (CSP)** estricta: solo corre código propio, sin código ni estilos incrustados, con Trusted Types.
+  Por eso la consola del navegador muestra dos avisos en la página publicada: son el detector de bots y el medidor de
+  visitas que Cloudflare agrega por su cuenta, y quedan bloqueados.
 - **Cabeceras**: HTTPS obligatorio (HSTS), bloqueo de marcos ajenos, tipos de archivo estrictos y permisos del navegador
   apagados. Se definen una sola vez en [`security/headers.ts`](security/headers.ts).
 - **Mapa de Google aislado** en un marco con permisos mínimos. Es el único contenido externo.

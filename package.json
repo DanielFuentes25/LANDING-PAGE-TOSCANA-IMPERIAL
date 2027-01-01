@@ -13,6 +13,7 @@
     "build:client": "vite build",
     "build:server": "vite build --ssr src/entry-server.tsx --outDir node_modules/.cache/ssr --emptyOutDir",
     "preview": "vite preview",
+    "deploy": "npx --yes wrangler@4.177.0 deploy",
     "typecheck": "tsc -b",
     "lint": "oxlint",
     "format": "prettier --write .",

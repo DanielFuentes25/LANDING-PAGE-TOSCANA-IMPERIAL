@@ -1,0 +1,11 @@
+{
+  "name": "landing-page-toscana-imperial",
+  "compatibility_date": "2026-12-31",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "toscanaimperial.com.co", "custom_domain": true },
+    { "pattern": "www.toscanaimperial.com.co", "custom_domain": true }
+  ],
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./dist", "not_found_handling": "single-page-application" }
+}

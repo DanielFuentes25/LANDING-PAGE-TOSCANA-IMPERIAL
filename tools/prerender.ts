@@ -32,6 +32,7 @@ await Promise.all([
   writeFile(path.join(dist, "index.html"), html),
   writeFile(path.join(dist, "_headers"), netlifyHeaders()),
   writeFile(path.join(dist, ".htaccess"), apacheConfig()),
+  writeFile(path.join(dist, ".assetsignore"), ".htaccess\n"),
   writeFile(path.join(root, "vercel.json"), vercelConfig()),
   rm(server, { recursive: true, force: true }),
 ]);

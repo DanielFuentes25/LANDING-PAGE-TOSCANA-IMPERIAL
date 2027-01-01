@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { App } from "@/app/App.tsx";
 import { amenities, interiors, location, project, units } from "@/content/project.ts";
 import { assertAllowed, FORBIDDEN, readableText } from "../tools/content-rules.ts";
-import { seoTags } from "../tools/seo.ts";
+import { crawlerFiles, seoTags } from "../tools/seo.ts";
 
 let html = "";
 let page: Document;
@@ -60,6 +60,13 @@ describe("datos para buscadores y redes", () => {
     expect(tags).toContain('"rel":"canonical","href":"https://ejemplo.co/"');
     expect(tags).toContain('"og:image","content":"https://ejemplo.co/compartir.jpg"');
     expect(JSON.stringify(seoTags(undefined))).not.toContain("canonical");
+  });
+
+  it("le entrega a Google el mapa del sitio", () => {
+    const files = crawlerFiles("https://ejemplo.co");
+    expect(files["robots.txt"]).toContain("Sitemap: https://ejemplo.co/sitemap.xml");
+    expect(files["sitemap.xml"]).toContain("<loc>https://ejemplo.co/</loc>");
+    expect(crawlerFiles(undefined)).toEqual({ "robots.txt": "User-agent: *\nAllow: /\n" });
   });
 
   it("rechaza un dominio mal escrito", () => {

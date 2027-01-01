@@ -98,6 +98,9 @@ Todo está en [`src/content/project.ts`](src/content/project.ts): unidades, áre
 página no muestra precios: si aparece uno, o un servicio que el portafolio no menciona, `npm run build` se detiene y muestra
 la frase. Esas reglas están en [`tools/content-rules.ts`](tools/content-rules.ts).
 
+El título, la descripción y el mapa del sitio que lee Google salen de [`tools/seo.ts`](tools/seo.ts). Las direcciones que
+no existen muestran [`404.html`](404.html).
+
 El modelo 3D y las imágenes solo se vuelven a generar si cambian los originales, con `npm run imagenes`,
 `npm run modelo` y `npm run escenas`, en ese orden. El último usa el Edge o el Chrome instalado.
 

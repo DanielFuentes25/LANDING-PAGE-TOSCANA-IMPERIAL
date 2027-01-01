@@ -18,8 +18,7 @@ export function seoTags(siteUrl: string | undefined): HtmlTagDescriptor[] {
   const origin = originOf(siteUrl);
   const image = `${origin}/compartir.jpg`;
   const { place } = project;
-  const structured = {
-    "@context": "https://schema.org",
+  const building = {
     "@type": "ApartmentComplex",
     name: project.name,
     description: DESCRIPTION,
@@ -35,9 +34,12 @@ export function seoTags(siteUrl: string | undefined): HtmlTagDescriptor[] {
     hasMap: map.link,
     ...(origin && { url: `${origin}/`, image }),
   };
+  const site = { "@type": "WebSite", name: project.shortName, alternateName: project.name, url: `${origin}/` };
+  const structured = { "@context": "https://schema.org", "@graph": origin ? [site, building] : [building] };
   return [
     { tag: "title", children: TITLE, injectTo: "head" },
     meta({ name: "description", content: DESCRIPTION }),
+    meta({ name: "robots", content: "max-image-preview:large" }),
     meta({ property: "og:type", content: "website" }),
     meta({ property: "og:locale", content: "es_CO" }),
     meta({ property: "og:site_name", content: project.shortName }),
@@ -63,10 +65,29 @@ export function seoTags(siteUrl: string | undefined): HtmlTagDescriptor[] {
   ];
 }
 
+export function crawlerFiles(siteUrl: string | undefined): Record<string, string> {
+  const origin = originOf(siteUrl);
+  const robots = "User-agent: *\nAllow: /\n";
+  if (!origin) return { "robots.txt": robots };
+  return {
+    "robots.txt": `${robots}\nSitemap: ${origin}/sitemap.xml\n`,
+    "sitemap.xml": `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${origin}/</loc></url>
+</urlset>
+`,
+  };
+}
+
 export const seo = (siteUrl: string | undefined): Plugin => ({
   name: "toscana-seo",
+  applyToEnvironment: ({ name }) => name === "client",
   transformIndexHtml: {
     order: "pre",
-    handler: (_html, { path }) => (path.startsWith("/tools/") ? [] : seoTags(siteUrl)),
+    handler: (_html, { path }) => (path === "/index.html" ? seoTags(siteUrl) : []),
+  },
+  generateBundle() {
+    for (const [fileName, source] of Object.entries(crawlerFiles(siteUrl)))
+      this.emitFile({ type: "asset", fileName, source });
   },
 });

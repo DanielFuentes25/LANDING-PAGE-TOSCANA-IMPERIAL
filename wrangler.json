@@ -7,5 +7,5 @@
     { "pattern": "www.toscanaimperial.com.co", "custom_domain": true }
   ],
   "build": { "command": "npm run build" },
-  "assets": { "directory": "./dist", "not_found_handling": "single-page-application" }
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
 }

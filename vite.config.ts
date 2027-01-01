@@ -15,6 +15,7 @@ export default defineConfig(({ mode, isSsrBuild }) => {
       assetsInlineLimit: 0,
       copyPublicDir: !isSsrBuild,
       chunkSizeWarningLimit: 900,
+      rolldownOptions: isSsrBuild ? {} : { input: ["index.html", "404.html"] },
     },
     preview: { headers: securityHeaders },
     test: {

@@ -16,6 +16,7 @@ export const netlifyHeaders = (): string =>
   ].join("\n");
 
 export const apacheConfig = (): string => `Options -Indexes
+ErrorDocument 404 /404.html
 AddType image/avif .avif
 AddType image/webp .webp
 AddType font/woff2 .woff2

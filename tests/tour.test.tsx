@@ -81,13 +81,13 @@ describe("botón de WhatsApp", () => {
     );
 
   it("menciona la unidad que se está viendo", () => {
-    render(<WhatsappButton />);
+    render(<WhatsappButton message="Hola" />);
     expect(message()).toBe("Hola, quiero información del apartaestudio Tipo 1 (28,86 m²) en Toscana Imperial.");
   });
 
-  it("vuelve al saludo general fuera del recorrido", () => {
+  it("vuelve al saludo de la página fuera del recorrido", () => {
     useTour.setState({ active: false });
-    render(<WhatsappButton />);
-    expect(message()).toBe("Hola, vi la página de Toscana Imperial y quiero más información.");
+    render(<WhatsappButton message="Hola" />);
+    expect(message()).toBe("Hola");
   });
 });

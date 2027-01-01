@@ -1,16 +1,21 @@
 import { useRef, useState } from "react";
 import logo from "@/assets/imagenes/logo-horizontal.webp?url";
-import { contact, project } from "@/content/project.ts";
+import type { Page } from "@/content/pages.ts";
+import { project } from "@/content/project.ts";
 import { CallButton } from "@/features/contact/CallButton.tsx";
+import { VisitLink } from "@/features/contact/VisitLink.tsx";
 import { useTour } from "@/features/tour/tour-store.ts";
-import { whatsappLink } from "@/shared/lib/links.ts";
 import { buttonClass } from "@/shared/ui/button-class.ts";
 import { Icon } from "@/shared/ui/Icon.tsx";
 import styles from "./Header.module.css";
-import { NAV_LINKS } from "./links.ts";
+import { menuLinks } from "./links.ts";
 
-export function Header() {
-  const overStage = useTour((s) => s.active);
+export function Header({ page }: { page: Page }) {
+  const atHome = page.path === "/";
+  const overStage = useTour((s) => atHome && s.active);
+  const links = menuLinks(page).map(
+    (link) => ({ ...link, current: link.href === page.path ? "page" : undefined }) as const,
+  );
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLDialogElement>(null);
 
@@ -22,26 +27,21 @@ export function Header() {
 
   return (
     <header className={styles.header} data-over-stage={overStage}>
-      <a href="#inicio" className={styles.logo}>
+      <a href={atHome ? "#inicio" : "/"} className={styles.logo}>
         <img src={logo} alt={`${project.name}, ir al inicio`} width={560} height={123} />
       </a>
-      <nav className={styles.nav} aria-label="Secciones">
+      <nav className={styles.nav} aria-label="Principal">
         <ul>
-          {NAV_LINKS.map(({ href, label }) => (
+          {links.map(({ href, label, current }) => (
             <li key={href}>
-              <a href={href}>{label}</a>
+              <a href={href} aria-current={current}>
+                {label}
+              </a>
             </li>
           ))}
         </ul>
       </nav>
-      <a
-        className={`${buttonClass("gold", true)} ${styles.cta}`}
-        href={whatsappLink(contact.whatsappE164, contact.greeting)}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Agenda tu visita
-      </a>
+      <VisitLink message={page.message} look="gold" compact className={styles.cta} />
       <button
         type="button"
         className={styles.toggle}
@@ -57,11 +57,11 @@ export function Header() {
         <button type="button" className={styles.close} aria-label="Cerrar menú" onClick={hide}>
           <Icon name="close" size={26} />
         </button>
-        <nav aria-label="Secciones">
+        <nav aria-label="Principal">
           <ul>
-            {NAV_LINKS.map(({ href, label }) => (
+            {links.map(({ href, label, current }) => (
               <li key={href}>
-                <a href={href} onClick={hide}>
+                <a href={href} aria-current={current} onClick={hide}>
                   {label}
                 </a>
               </li>
@@ -69,14 +69,7 @@ export function Header() {
           </ul>
         </nav>
         <div className={styles.menuContact}>
-          <a
-            className={buttonClass("gold")}
-            href={whatsappLink(contact.whatsappE164, contact.greeting)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Agenda tu visita
-          </a>
+          <VisitLink message={page.message} look="gold" />
           <CallButton className={buttonClass("onDark")} />
         </div>
       </dialog>

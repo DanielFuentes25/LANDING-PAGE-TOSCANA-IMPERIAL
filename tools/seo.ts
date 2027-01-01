@@ -1,10 +1,15 @@
-import type { HtmlTagDescriptor, Plugin } from "vite";
+import { type Page, pages } from "../src/content/pages.ts";
 import { contact, map, project } from "../src/content/project.ts";
 
-const TITLE = "Toscana Imperial | Apartamentos y apartaestudios en Sincelejo";
-const DESCRIPTION = `Edificio residencial en el barrio La Toscana, Sincelejo: ${project.totals.family} apartamentos familiares y ${project.totals.studios} apartaestudios para vivir o invertir. Recorre los pisos en 3D.`;
+const GOOGLE_VERIFICATION = "iPT1UWkxZ3NaoeKtKBiwCWm7amMK0tPDtqtwfPtQusc";
 
-const meta = (attrs: Record<string, string>): HtmlTagDescriptor => ({ tag: "meta", attrs, injectTo: "head" });
+const ENTITIES: Record<string, string> = { "&": "&amp;", '"': "&quot;", "<": "&lt;", ">": "&gt;" };
+const escape = (text: string): string => text.replace(/[&"<>]/g, (mark) => ENTITIES[mark]!);
+
+const tag = (name: string, attributes: Record<string, string>): string =>
+  `<${name} ${Object.entries(attributes)
+    .map(([key, value]) => `${key}="${escape(value)}"`)
+    .join(" ")} />`;
 
 function originOf(siteUrl: string | undefined): string {
   if (!siteUrl) return "";
@@ -14,16 +19,14 @@ function originOf(siteUrl: string | undefined): string {
   return url.origin;
 }
 
-export function seoTags(siteUrl: string | undefined): HtmlTagDescriptor[] {
-  const origin = originOf(siteUrl);
-  const image = `${origin}/compartir.jpg`;
-  const { place } = project;
-  const building = {
+function building(origin: string, image: string, description: string): object {
+  const { name, totals, place } = project;
+  return {
     "@type": "ApartmentComplex",
-    name: project.name,
-    description: DESCRIPTION,
+    name,
+    description,
     telephone: contact.lines.map(({ e164 }) => e164),
-    numberOfAccommodationUnits: project.totals.units,
+    numberOfAccommodationUnits: totals.units,
     address: {
       "@type": "PostalAddress",
       addressLocality: place.city,
@@ -34,34 +37,55 @@ export function seoTags(siteUrl: string | undefined): HtmlTagDescriptor[] {
     hasMap: map.link,
     ...(origin && { url: `${origin}/`, image }),
   };
-  const site = { "@type": "WebSite", name: project.shortName, alternateName: project.name, url: `${origin}/` };
-  const structured = { "@context": "https://schema.org", "@graph": origin ? [site, building] : [building] };
+}
+
+function structuredData(page: Page, origin: string, image: string): object[] {
+  const home = pages[0]!;
+  if (page === home) {
+    const site = { "@type": "WebSite", name: project.shortName, alternateName: project.name, url: `${origin}/` };
+    return [...(origin ? [site] : []), building(origin, image, page.description)];
+  }
+  if (!origin) return [];
+  const itemListElement = [home, page].map(({ name, path }, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name,
+    item: `${origin}${path}`,
+  }));
+  return [{ "@type": "BreadcrumbList", itemListElement }];
+}
+
+export function headTags(page: Page, siteUrl: string | undefined): string[] {
+  const origin = originOf(siteUrl);
+  const { title, description, path } = page;
+  const image = `${origin}/compartir.jpg`;
+  const graph = structuredData(page, origin, image);
   return [
-    { tag: "title", children: TITLE, injectTo: "head" },
-    meta({ name: "description", content: DESCRIPTION }),
-    meta({ name: "robots", content: "max-image-preview:large" }),
-    meta({ property: "og:type", content: "website" }),
-    meta({ property: "og:locale", content: "es_CO" }),
-    meta({ property: "og:site_name", content: project.shortName }),
-    meta({ property: "og:title", content: TITLE }),
-    meta({ property: "og:description", content: DESCRIPTION }),
-    meta({ property: "og:image", content: image }),
-    meta({ property: "og:image:width", content: "1200" }),
-    meta({ property: "og:image:height", content: "630" }),
-    meta({ property: "og:image:alt", content: `Fachada de ${project.name}, imagen de referencia` }),
-    meta({ name: "twitter:card", content: "summary_large_image" }),
+    `<title>${escape(title)}</title>`,
+    tag("meta", { name: "description", content: description }),
+    tag("meta", { name: "robots", content: "max-image-preview:large" }),
+    tag("meta", { property: "og:type", content: "website" }),
+    tag("meta", { property: "og:locale", content: "es_CO" }),
+    tag("meta", { property: "og:site_name", content: project.shortName }),
+    tag("meta", { property: "og:title", content: title }),
+    tag("meta", { property: "og:description", content: description }),
+    tag("meta", { property: "og:image", content: image }),
+    tag("meta", { property: "og:image:width", content: "1200" }),
+    tag("meta", { property: "og:image:height", content: "630" }),
+    tag("meta", { property: "og:image:alt", content: `Fachada de ${project.name}, imagen de referencia` }),
+    tag("meta", { name: "twitter:card", content: "summary_large_image" }),
     ...(origin
       ? [
-          meta({ property: "og:url", content: `${origin}/` }),
-          { tag: "link", attrs: { rel: "canonical", href: `${origin}/` }, injectTo: "head" as const },
+          tag("meta", { property: "og:url", content: `${origin}${path}` }),
+          tag("meta", { name: "google-site-verification", content: GOOGLE_VERIFICATION }),
+          tag("link", { rel: "canonical", href: `${origin}${path}` }),
         ]
       : []),
-    {
-      tag: "script",
-      attrs: { type: "application/ld+json" },
-      children: JSON.stringify(structured).replaceAll("<", "\\u003c"),
-      injectTo: "head",
-    },
+    ...(graph.length > 0
+      ? [
+          `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll("<", "\\u003c")}</script>`,
+        ]
+      : []),
   ];
 }
 
@@ -73,21 +97,8 @@ export function crawlerFiles(siteUrl: string | undefined): Record<string, string
     "robots.txt": `${robots}\nSitemap: ${origin}/sitemap.xml\n`,
     "sitemap.xml": `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${origin}/</loc></url>
+${pages.map(({ path }) => `  <url><loc>${origin}${path}</loc></url>`).join("\n")}
 </urlset>
 `,
   };
 }
-
-export const seo = (siteUrl: string | undefined): Plugin => ({
-  name: "toscana-seo",
-  applyToEnvironment: ({ name }) => name === "client",
-  transformIndexHtml: {
-    order: "pre",
-    handler: (_html, { path }) => (path === "/index.html" ? seoTags(siteUrl) : []),
-  },
-  generateBundle() {
-    for (const [fileName, source] of Object.entries(crawlerFiles(siteUrl)))
-      this.emitFile({ type: "asset", fileName, source });
-  },
-});

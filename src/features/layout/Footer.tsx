@@ -1,16 +1,16 @@
 import logo from "@/assets/imagenes/logo-vertical.webp?url";
+import type { Page } from "@/content/pages.ts";
 import { contact, map, NO_PARKING_NOTE, project } from "@/content/project.ts";
 import { CallButton } from "@/features/contact/CallButton.tsx";
 import { chapters, floorRange } from "@/features/tour/itinerary.ts";
 import { directionsLink, whatsappLink } from "@/shared/lib/links.ts";
 import { Icon } from "@/shared/ui/Icon.tsx";
 import styles from "./Footer.module.css";
-import { NAV_LINKS } from "./links.ts";
+import { footerLinks, homeSection } from "./links.ts";
 
 const directory = chapters.toReversed();
-const sections = NAV_LINKS.filter(({ href }) => href !== "#pisos");
 
-export function Footer() {
+export function Footer({ page }: { page: Page }) {
   const { name, motto, place } = project;
   return (
     <footer className={styles.footer}>
@@ -48,7 +48,7 @@ export function Footer() {
           <ul className={styles.directory}>
             {directory.map((chapter) => (
               <li key={chapter.id}>
-                <a href={`#${chapter.id}`}>
+                <a href={homeSection(page, chapter.id)}>
                   <span className={styles.floor} aria-hidden="true">
                     {floorRange(chapter)}
                   </span>
@@ -65,9 +65,11 @@ export function Footer() {
         <nav aria-labelledby="pie-secciones">
           <h2 id="pie-secciones">Explora</h2>
           <ul className={styles.explore}>
-            {sections.map(({ href, label }) => (
+            {footerLinks(page).map(({ href, label }) => (
               <li key={href}>
-                <a href={href}>{label}</a>
+                <a href={href} aria-current={href === page.path ? "page" : undefined}>
+                  {label}
+                </a>
               </li>
             ))}
           </ul>

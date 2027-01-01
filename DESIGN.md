@@ -67,6 +67,24 @@ botonera, y la cámara encuadra la maqueta en él.
 | Vertical (celular, tableta)          | Abajo                    | En fila, arriba              |
 | Celular acostado                     | A la izquierda, compacto | En fila, arriba a la derecha |
 
+Las alturas de pantalla usan `--screen`, no `100svh`. Para leer la página, Google la abre en una ventana de celular y la
+estira a varios miles de píxeles de alto: con `100svh`, la portada crecía con ella y Google solo veía el logo y el cielo.
+`--screen` tiene un tope según el ancho, que ninguna pantalla real alcanza.
+
+## Páginas interiores
+
+Apartamentos, Apartaestudios y Barrio La Toscana responden a lo que la gente escribe en Google. Cada una se entiende sin
+haber pasado por el inicio y siempre ofrece volver a la maqueta, en el piso que corresponde.
+
+- **Portada**: el título es la búsqueda, con el lugar en oro. A la derecha va la maqueta abierta en un piso de esa
+  página, que se funde con el fondo. En tabletas y celulares, la imagen va arriba.
+- **Planos a la misma escala**: los anchos de las columnas salen del área publicada de cada unidad, así un apartaestudio
+  más grande también se ve más grande. Si cambia un plano, hay que recalcularlos en `UnitSheets.module.css`.
+- **Diagrama de pisos**: el edificio en corte, del último nivel al lobby. El oro marca dónde están las unidades de la
+  página, igual que la luz en la maqueta.
+- **Sitios cercanos**: la distancia es la cifra grande, porque es lo que se busca. Se mide caminando, no en línea recta,
+  y la nota dice la fuente y la fecha.
+
 ## Maqueta 3D
 
 - Está trazada sobre los planos de las páginas 6 a 9 del portafolio. Los apartaestudios siguen la numeración de la

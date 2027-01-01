@@ -4,7 +4,7 @@ import { Closing } from "./Closing.tsx";
 import { ElevatorPanel } from "./ElevatorPanel.tsx";
 import { FloorCard } from "./FloorCard.tsx";
 import { Hero } from "./Hero.tsx";
-import { chapters } from "./itinerary.ts";
+import { chapters, stopAnchor } from "./itinerary.ts";
 import { Stage } from "./Stage.tsx";
 import styles from "./Tour.module.css";
 import { useTourScroll } from "./use-tour-scroll.ts";
@@ -33,7 +33,7 @@ export function Tour() {
             >
               <div className={styles.steps} aria-hidden="true">
                 {chapter.stops.map((stop, i) => (
-                  <div key={i} data-stop className={styles[stop.length]} />
+                  <div key={i} id={stopAnchor(stop)} data-stop className={styles[stop.length]} />
                 ))}
               </div>
               <div className={styles.sticky}>

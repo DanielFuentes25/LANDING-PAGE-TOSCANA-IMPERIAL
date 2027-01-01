@@ -48,6 +48,17 @@ async function planCutout(image: Sharp, outline: readonly Vec2[]): Promise<Sharp
 
 const onWhite = async (image: Sharp): Promise<Sharp> => image.linear(255 / 238, 0);
 
+async function withoutPanelShadow(image: Sharp): Promise<Sharp> {
+  const white = await (await onWhite(image)).png().toBuffer();
+  const patch = { create: { width: 14, height: 180, channels: 3 as const, background: "#fff" } };
+  return sharp(
+    await sharp(white)
+      .composite([{ input: patch, left: 580, top: 0 }])
+      .png()
+      .toBuffer(),
+  );
+}
+
 const JOBS: readonly Job[] = [
   { id: "fachada", file: "fachada.png", widths: [560, 960, 1483] },
   { id: "fachada-recorte", file: "fachada-recorte.png", widths: [480, 720] },
@@ -87,7 +98,7 @@ const JOBS: readonly Job[] = [
     file: "planos-apartaestudios.png",
     crop: [24, 14, 570, 386],
     widths: [480, 570],
-    prepare: onWhite,
+    prepare: withoutPanelShadow,
   },
   {
     id: "plano-tipo-2",

@@ -4,13 +4,12 @@ import { whatsappLink } from "@/shared/lib/links.ts";
 import { WhatsappMark } from "@/shared/ui/WhatsappMark.tsx";
 import styles from "./WhatsappButton.module.css";
 
-export function WhatsappButton() {
+export function WhatsappButton({ message }: { message: string }) {
   const unit = useTour((s) => (s.active ? selectUnit(s) : null));
-  const message = unit ? units[unit].inquiry : contact.greeting;
   return (
     <a
       className={styles.button}
-      href={whatsappLink(contact.whatsappE164, message)}
+      href={whatsappLink(contact.whatsappE164, unit ? units[unit].inquiry : message)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Escríbenos por WhatsApp"

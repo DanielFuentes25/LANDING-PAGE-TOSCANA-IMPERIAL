@@ -4,8 +4,9 @@ import { buttonClass } from "@/shared/ui/button-class.ts";
 import { Picture } from "@/shared/ui/Picture.tsx";
 import { CallButton } from "./CallButton.tsx";
 import styles from "./Contact.module.css";
+import { VisitLink } from "./VisitLink.tsx";
 
-export function Contact() {
+export function Contact({ message }: { message: string }) {
   return (
     <section id="contacto" className={styles.section} aria-labelledby="titulo-contacto">
       <div className={styles.content}>
@@ -18,7 +19,7 @@ export function Contact() {
               <div key={e164}>
                 <dt>WhatsApp</dt>
                 <dd>
-                  <a href={whatsappLink(e164, contact.greeting)} target="_blank" rel="noopener noreferrer">
+                  <a href={whatsappLink(e164, message)} target="_blank" rel="noopener noreferrer">
                     {label}
                   </a>
                 </dd>
@@ -26,14 +27,7 @@ export function Contact() {
             ))}
           </dl>
           <div className={styles.actions}>
-            <a
-              className={buttonClass("gold")}
-              href={whatsappLink(contact.whatsappE164, contact.greeting)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Agenda tu visita
-            </a>
+            <VisitLink message={message} look="gold" />
             <CallButton className={buttonClass("onDark")} />
           </div>
         </div>

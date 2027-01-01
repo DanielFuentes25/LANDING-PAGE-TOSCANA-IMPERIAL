@@ -178,6 +178,13 @@ export const closingStop = stop({
 
 export const stops: readonly TourStop[] = [heroStop, ...chapters.flatMap((chapter) => chapter.stops), closingStop];
 
+export const unitAnchor = (unit: UnitId): string => `ver-${unit}`;
+
+export function stopAnchor(current: TourStop): string | undefined {
+  const first = stops.find(({ unit }) => unit === current.unit);
+  return current.unit && current === first ? unitAnchor(current.unit) : undefined;
+}
+
 export function floorRange({ stops: own }: Chapter): string {
   const levels = own.map(({ level }) => level);
   const low = Math.min(...levels);

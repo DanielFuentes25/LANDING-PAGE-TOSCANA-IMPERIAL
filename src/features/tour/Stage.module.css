@@ -1,7 +1,7 @@
 .stage {
   background: var(--night);
   cursor: grab;
-  height: 100svh;
+  height: var(--screen);
   inset: 0 0 auto;
   overflow: hidden;
   position: sticky;

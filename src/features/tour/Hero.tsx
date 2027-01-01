@@ -1,5 +1,5 @@
 import { contact, project } from "@/content/project.ts";
-import { whatsappLink } from "@/shared/lib/links.ts";
+import { VisitLink } from "@/features/contact/VisitLink.tsx";
 import { buttonClass } from "@/shared/ui/button-class.ts";
 import { Icon } from "@/shared/ui/Icon.tsx";
 import styles from "./Hero.module.css";
@@ -28,14 +28,7 @@ export function Hero({ onStart }: { onStart: () => void }) {
             Recorre los pisos
             <Icon name="down" size={20} />
           </a>
-          <a
-            href={whatsappLink(contact.whatsappE164, contact.greeting)}
-            className={buttonClass("onDark")}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Agenda tu visita
-          </a>
+          <VisitLink message={contact.greeting} look="onDark" />
         </div>
         <p className={styles.note}>Recreación 3D ilustrativa, hecha sobre los planos del proyecto.</p>
       </div>

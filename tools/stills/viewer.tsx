@@ -12,10 +12,12 @@ const state = createSceneState(stops.map((stop) => (tall ? stop.tallShot : stop.
 state.still = true;
 state.progress = progress;
 state.intro = Number(query.get("luces") ?? 1);
-state.frame = frameAt(
-  stops.map((stop) => freeArea(stop.layout, tall)),
-  progress,
-);
+state.frame = query.has("centrado")
+  ? [0.12, 0.12, 0.88, 0.9]
+  : frameAt(
+      stops.map((stop) => freeArea(stop.layout, tall)),
+      progress,
+    );
 
 const onReady = (): void => void setTimeout(() => document.body.setAttribute("data-listo", ""), 400);
 const onError = (): void => document.body.setAttribute("data-error", "");

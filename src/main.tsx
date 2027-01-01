@@ -10,7 +10,7 @@ if (!root) throw new Error("Falta el elemento #root en index.html");
 
 const app = (
   <StrictMode>
-    <App />
+    <App path={window.location.pathname} />
   </StrictMode>
 );
 

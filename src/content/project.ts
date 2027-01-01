@@ -1,5 +1,5 @@
 import { ZONE } from "../features/building/lib/floors.ts";
-import type { Amenity, LocationHighlight, Photo, Unit, UnitId } from "./types.ts";
+import type { Amenity, LocationHighlight, Photo, Rooms, Unit, UnitId } from "./types.ts";
 
 export const project = {
   name: "Edificio Toscana Imperial",
@@ -30,6 +30,18 @@ export const map = {
 export const REFERENCE_NOTE = "Imagen de referencia";
 export const NO_PARKING_NOTE = "Los apartaestudios no incluyen parqueadero.";
 
+const count = (amount: number, one: string, many: string): string => `${amount} ${amount === 1 ? one : many}`;
+
+const described = (rooms: Rooms): Pick<Unit, "rooms" | "summary"> => ({
+  rooms,
+  summary: [
+    count(rooms.bedrooms, "habitación", "habitaciones"),
+    count(rooms.baths, "baño", "baños"),
+    ...(rooms.balconies > 0 ? [count(rooms.balconies, "balcón", "balcones")] : []),
+  ].join(" · "),
+});
+
+const FAMILY_ROOMS: Rooms = { bedrooms: 3, baths: 2, balconies: 2 };
 const FAMILY_FEATURES = [
   "sala comedor amplia",
   "cocina integral",
@@ -46,7 +58,7 @@ export const units: Record<UnitId, Unit> = {
     name: "Apartamento familiar",
     label: "115 m²",
     area: "115",
-    summary: "3 habitaciones · 2 baños · 2 balcones",
+    ...described(FAMILY_ROOMS),
     features: FAMILY_FEATURES,
     note: null,
     plan: {
@@ -63,7 +75,7 @@ export const units: Record<UnitId, Unit> = {
     name: "Apartamento familiar",
     label: "99,82 m²",
     area: "99,82",
-    summary: "3 habitaciones · 2 baños · 2 balcones",
+    ...described(FAMILY_ROOMS),
     features: FAMILY_FEATURES,
     note: null,
     plan: {
@@ -80,7 +92,7 @@ export const units: Record<UnitId, Unit> = {
     name: "Apartaestudio Tipo 1",
     label: "Tipo 1",
     area: "28,86",
-    summary: "1 habitación · 1 baño",
+    ...described({ bedrooms: 1, baths: 1, balconies: 0 }),
     features: ["sala", "cocina", "clóset", "zona de labores"],
     note: "No incluye parqueadero",
     plan: {
@@ -97,7 +109,7 @@ export const units: Record<UnitId, Unit> = {
     name: "Apartaestudio Tipo 2",
     label: "Tipo 2",
     area: "39,76",
-    summary: "1 habitación · 1 baño · 2 balcones",
+    ...described({ bedrooms: 1, baths: 1, balconies: 2, balconyPlace: "sala y habitación" }),
     features: [
       "habitación con balcón",
       "sala con balcón",
@@ -121,7 +133,7 @@ export const units: Record<UnitId, Unit> = {
     name: "Apartaestudio Tipo 3",
     label: "Tipo 3",
     area: "39,33",
-    summary: "1 habitación · 1 baño · 1 balcón",
+    ...described({ bedrooms: 1, baths: 1, balconies: 1, balconyPlace: "sala" }),
     features: ["sala con balcón", "cocina", "clóset", "zona de labores", "diseño moderno y funcional"],
     note: "No incluye parqueadero",
     plan: {
@@ -138,6 +150,7 @@ export const units: Record<UnitId, Unit> = {
     name: "Terraza BBQ y jacuzzi",
     label: "Terraza",
     area: null,
+    rooms: null,
     summary: "Zona común con vista panorámica",
     features: [],
     note: null,

@@ -1,0 +1,142 @@
+.section {
+  background: var(--paper);
+  color: var(--text-on-light);
+  padding: var(--section) var(--gutter);
+}
+
+.content,
+.mapContent {
+  margin-inline: auto;
+  max-width: var(--content);
+}
+
+.head {
+  display: grid;
+  gap: 1.5rem clamp(2rem, 5vw, 4.5rem);
+  grid-template-columns: 7fr 5fr;
+}
+
+.head h2,
+.mapContent h2 {
+  font-size: var(--step-title);
+}
+
+.head p {
+  align-self: end;
+  color: var(--muted-on-light);
+  font-size: var(--step-lead);
+  line-height: 1.5;
+}
+
+.places {
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(5, auto);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.places li {
+  align-items: baseline;
+  border-top: 1px solid var(--line-on-light);
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  padding-block: 1.25rem;
+}
+
+.places li:nth-child(5n) {
+  border-bottom: 1px solid var(--line-on-light);
+}
+
+.distance {
+  color: var(--gold-dark);
+  font-size: clamp(2.25rem, 1.9rem + 1.1vw, 3rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 230;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.name {
+  display: block;
+  font-size: 1.1875rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.kind {
+  color: var(--muted-on-light);
+  display: block;
+  font-size: 1rem;
+}
+
+.source {
+  color: var(--muted-on-light);
+  font-size: var(--step-note);
+  margin-top: 1.5rem;
+}
+
+.mapSection {
+  background: var(--night);
+  padding: var(--section) var(--gutter);
+}
+
+.mapContent {
+  align-items: center;
+  display: grid;
+  gap: 3rem clamp(2rem, 5vw, 4.5rem);
+  grid-template-columns: 5fr 7fr;
+}
+
+.mapText {
+  color: var(--muted-on-dark);
+  font-size: var(--step-lead);
+  line-height: 1.5;
+  margin-top: 1.5rem;
+}
+
+.mapLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+}
+
+.map {
+  background: #e4e8ec;
+  border: 0;
+  border-radius: var(--corner-large);
+  height: clamp(24rem, 46vw, 36rem);
+  width: 100%;
+}
+
+@media (max-width: 60rem) {
+  .head,
+  .mapContent {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .map {
+    height: min(30rem, calc(var(--screen) * 0.7));
+  }
+}
+
+@media (max-width: 48rem) {
+  .places {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .places li {
+    grid-template-columns: 6.25rem minmax(0, 1fr);
+    padding-block: 1rem;
+  }
+
+  .places li:nth-child(5) {
+    border-bottom: 0;
+  }
+}

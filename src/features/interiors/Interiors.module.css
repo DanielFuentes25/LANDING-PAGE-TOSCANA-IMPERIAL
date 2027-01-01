@@ -27,7 +27,7 @@
 
 .intro p {
   color: var(--muted-on-light);
-  margin-top: 1.5rem;
+  margin-block: 1.5rem 1rem;
   max-width: 26rem;
 }
 
@@ -47,14 +47,14 @@
 
 .studios {
   display: grid;
-  gap: 0.75rem clamp(1.25rem, 2.6vw, 2rem);
+  gap: 1.25rem clamp(1.25rem, 2.6vw, 2rem);
   grid-template-columns: 1fr 3fr;
   margin-top: clamp(4rem, 8vw, 7rem);
 }
 
-.studios > p {
+.studios p {
   color: var(--muted-on-light);
-  grid-column: 1;
+  margin-block: 0.75rem;
 }
 
 .studios h3 {
@@ -65,9 +65,22 @@
 .studios ul {
   display: grid;
   gap: clamp(1rem, 2vw, 1.5rem);
-  grid-column: 2;
-  grid-row: 1 / span 3;
   grid-template-columns: repeat(3, 1fr);
+}
+
+.studios[data-alone="true"] {
+  align-items: center;
+  grid-template-columns: 4fr 8fr;
+  margin-top: 0;
+}
+
+.studios[data-alone="true"] h2 {
+  font-size: var(--step-title);
+}
+
+.studios[data-alone="true"] p {
+  font-size: var(--step-lead);
+  margin-top: 1.5rem;
 }
 
 .studios picture {
@@ -93,19 +106,14 @@
     padding-bottom: 0;
   }
 
-  .studios {
-    grid-template-columns: 1fr;
-  }
-
-  .studios > p {
-    margin-bottom: 0.5rem;
+  .studios,
+  .studios[data-alone="true"] {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .studios ul {
     grid-auto-columns: 80%;
     grid-auto-flow: column;
-    grid-column: 1;
-    grid-row: auto;
     grid-template-columns: none;
     margin-inline: calc(var(--gutter) * -1);
     overflow-x: auto;

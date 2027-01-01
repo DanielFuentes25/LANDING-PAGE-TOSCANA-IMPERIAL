@@ -37,6 +37,7 @@
   --calm: 320ms;
 
   --header: 5rem;
+  --screen: min(100svh, 240vw, 120rem);
 }
 
 @media (max-height: 33.99rem) and (min-aspect-ratio: 1/1) {

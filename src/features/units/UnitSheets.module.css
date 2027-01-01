@@ -1,0 +1,229 @@
+.section {
+  background: var(--paper);
+  color: var(--text-on-light);
+  padding: var(--section) var(--gutter);
+}
+
+.content {
+  margin-inline: auto;
+  max-width: var(--content);
+}
+
+.head {
+  display: grid;
+  gap: 1.5rem clamp(2rem, 5vw, 4.5rem);
+  grid-template-columns: 7fr 5fr;
+  margin-bottom: clamp(3rem, 6vw, 5.5rem);
+}
+
+.head h2 {
+  font-size: var(--step-title);
+}
+
+.head p {
+  align-self: end;
+  color: var(--muted-on-light);
+  font-size: var(--step-lead);
+  line-height: 1.5;
+}
+
+.title {
+  font-weight: inherit;
+  letter-spacing: 0;
+}
+
+.name {
+  color: var(--muted-on-light);
+  display: block;
+  font-size: var(--step-lead);
+  font-weight: 350;
+}
+
+.area {
+  display: block;
+  font-size: clamp(3.75rem, 2.6rem + 3.6vw, 6rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 200;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-top: 0.25rem;
+  white-space: nowrap;
+}
+
+.area small {
+  color: var(--gold-dark);
+  font-size: 0.4em;
+  font-weight: 350;
+  letter-spacing: 0;
+}
+
+.plan img {
+  mix-blend-mode: multiply;
+  width: 100%;
+}
+
+.plan figcaption {
+  color: var(--muted-on-light);
+  font-size: var(--step-note);
+  margin-top: 0.875rem;
+}
+
+.specs div {
+  border-top: 1px solid var(--line-on-light);
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  padding-block: 0.75rem;
+}
+
+.specs div:last-child {
+  border-bottom: 1px solid var(--line-on-light);
+}
+
+.specs dt {
+  color: var(--muted-on-light);
+}
+
+.specs dd {
+  margin: 0;
+}
+
+.actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+}
+
+.rows {
+  display: grid;
+  gap: clamp(4.5rem, 9vw, 8.5rem);
+}
+
+.rows .unit {
+  display: grid;
+  gap: 0 clamp(2rem, 6vw, 5.5rem);
+  grid-template-areas:
+    "plan title"
+    "plan specs"
+    "plan actions";
+  grid-template-columns: 7fr 5fr;
+  grid-template-rows: 1fr auto 1fr;
+}
+
+.rows .unit:nth-child(even) {
+  grid-template-areas:
+    "title plan"
+    "specs plan"
+    "actions plan";
+  grid-template-columns: 5fr 7fr;
+}
+
+.rows .title {
+  align-self: end;
+}
+
+.rows .specs {
+  margin-block: 2rem 2.25rem;
+}
+
+.rows .actions {
+  align-self: start;
+}
+
+.rows [data-unit="familiar-99"] {
+  justify-self: end;
+  width: 94%;
+}
+
+.title {
+  grid-area: title;
+}
+
+.plan {
+  grid-area: plan;
+}
+
+.specs {
+  grid-area: specs;
+}
+
+.actions {
+  grid-area: actions;
+}
+
+.columns {
+  column-gap: clamp(1.5rem, 3.4vw, 3rem);
+  display: grid;
+  grid-template-columns: 7.5fr 7.45fr 10.84fr;
+  grid-template-rows: auto auto auto auto;
+}
+
+.columns .unit {
+  display: grid;
+  grid-row: span 4;
+  grid-template-areas:
+    "plan"
+    "title"
+    "specs"
+    "actions";
+  grid-template-rows: subgrid;
+}
+
+.columns .plan {
+  align-self: end;
+}
+
+.columns .title {
+  margin-top: 2rem;
+}
+
+.columns .specs {
+  margin-block: 1.5rem 1.75rem;
+}
+
+.columns .actions {
+  align-self: start;
+}
+
+.columns .area {
+  font-size: clamp(3rem, 1.6rem + 2.6vw, 4.25rem);
+}
+
+@media (max-width: 60rem) {
+  .head {
+    grid-template-columns: 1fr;
+  }
+
+  .rows .unit,
+  .rows .unit:nth-child(even),
+  .columns .unit {
+    display: grid;
+    grid-row: auto;
+    grid-template-areas:
+      "title"
+      "plan"
+      "specs"
+      "actions";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .columns {
+    gap: clamp(4.5rem, 9vw, 8.5rem);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .plan,
+  .rows [data-unit="familiar-99"] {
+    justify-self: center;
+    margin-top: 1.75rem;
+    max-width: 36rem;
+    width: 100%;
+  }
+
+  .columns .title {
+    margin-top: 0;
+  }
+}

@@ -18,7 +18,7 @@
   },
   "overrides": [
     { "files": ["tools/**"], "rules": { "unicorn/require-post-message-target-origin": "off" } },
-    { "files": ["src/features/location/Location.tsx"], "rules": { "react/iframe-missing-sandbox": "off" } }
+    { "files": ["src/features/location/GoogleMap.tsx"], "rules": { "react/iframe-missing-sandbox": "off" } }
   ],
   "ignorePatterns": ["dist", "node_modules", "public"]
 }

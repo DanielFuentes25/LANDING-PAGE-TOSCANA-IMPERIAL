@@ -77,13 +77,17 @@
   color: var(--muted-on-light);
 }
 
+.highlights ul {
+  margin-bottom: 1.25rem;
+}
+
 @media (max-width: 60rem) {
   .content {
     grid-template-columns: 1fr;
   }
 
   .map {
-    height: min(30rem, 70svh);
+    height: min(30rem, calc(var(--screen) * 0.7));
   }
 
   .highlights {
